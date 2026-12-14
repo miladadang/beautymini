@@ -117,58 +117,46 @@ h1 .tg{color:var(--berry)}
 .c4 span{font-size:14px;line-height:1.3;max-width:230px}
 .c4 b{font-weight:600}
 
-/* ===== блок 3: решение (тёмный) ===== */
+/* ===== блок 3: решение (тёмный) — всё в одном + не шаблон ===== */
 .sol{padding:70px 20px 20px}
-.dpanel{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;padding:56px;border-radius:28px;background:var(--ink);color:#fff;overflow:hidden}
+.dpanel{padding:56px;border-radius:28px;background:var(--ink);color:#fff;overflow:hidden}
+.dhead{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
 .dpanel .label{text-align:left;color:#9a9a9a}
-.dpanel h2{margin-top:14px;font-size:clamp(36px,4.2vw,62px);line-height:1.02;letter-spacing:-.055em;font-weight:600;text-wrap:balance}
+.dpanel h2{margin-top:14px;font-size:clamp(34px,3.9vw,58px);line-height:1.03;letter-spacing:-.055em;font-weight:600;text-wrap:balance}
 .dpanel h2 b{color:#5f5f5f;font-weight:600;margin-right:.06em}
-.dpanel h2 .tg{color:var(--blue)}
-.lead{margin-top:22px;max-width:470px;font-size:17px;line-height:1.5;color:#b5b5b5;text-wrap:pretty}
+.dpanel h2 .tg{background:none;padding:0;color:var(--blue)}
+.lead{max-width:470px;justify-self:end;font-size:17px;line-height:1.5;color:#a8a8a8;text-wrap:pretty}
 .lead span{color:#fff}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:40px;list-style:none}
-.facts li{padding:16px 14px 18px;border-radius:18px;background:#1d1d1d;box-shadow:0 0 0 1px #262626 inset}
-.facts small{font-size:12px;color:#7a7a7a}
-.facts b{display:block;margin-top:22px;font-size:16px;line-height:1.2;letter-spacing:-.03em;font-weight:600}
-.facts p{margin-top:6px;font-size:13px;line-height:1.4;color:#9a9a9a}
+.duo{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-top:48px}
+.dcard{position:relative;padding:22px;border-radius:24px;background:#1a1a1a;box-shadow:0 0 0 1px #262626 inset}
+.dl{font-size:13px;color:#8a8a8a}
 /* схема: много ссылок → одно приложение */
-.merge{position:relative;height:500px}
+.merge{position:relative;height:440px;margin-top:10px}
 .merge svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .merge path{fill:none;stroke:#3a3a3a;stroke-width:1.5;stroke-dasharray:4 5}
 .merge path.hl{stroke:var(--berry);stroke-dasharray:none;stroke-width:2}
 .from{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-around;list-style:none}
-.from li{height:38px;padding:0 16px;border-radius:99px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#d6d6d6;background:#1d1d1d;box-shadow:0 0 0 1px #2c2c2c inset;white-space:nowrap}
+.from li{height:38px;padding:0 16px;border-radius:99px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#d6d6d6;background:#242424;box-shadow:0 0 0 1px #333 inset;white-space:nowrap}
 .from li s{color:#777}
-.to{position:absolute;right:0;top:50%;transform:translateY(-50%);height:440px;aspect-ratio:750/1624;border-radius:30px;padding:5px;background:#2a2a2a;box-shadow:0 30px 60px -20px rgba(156,21,72,.45)}
+.to{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:400px;aspect-ratio:750/1624;border-radius:30px;padding:5px;background:#2a2a2a;box-shadow:0 30px 60px -20px rgba(156,21,72,.45)}
 .to img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px}
-.to .yours{position:absolute;left:50%;top:-16px;transform:translateX(-50%);padding:7px 14px;border-radius:99px;background:var(--blue);color:var(--berry);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.to .yoursX{position:absolute;left:50%;top:-16px;transform:translateX(-50%);padding:7px 14px;border-radius:99px;background:var(--blue);color:var(--berry);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
 /* анимация схемы */
 .merge .from li{opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
 .merge path{stroke-dashoffset:0;opacity:0;transition:opacity .8s}
 .merge .to{opacity:0;transform:translateY(-50%) scale(.94);transition:opacity .7s .9s,transform .9s .9s cubic-bezier(.2,.7,.2,1)}
-.merge.on .from li{opacity:1;transform:none}
-.merge.on path{opacity:1;transition-delay:.6s}
-.merge.on .to{opacity:1;transform:translateY(-50%)}
+.on .merge .from li{opacity:1;transform:none}
+.on .merge path{opacity:1;transition-delay:.6s}
+.on .merge .to{opacity:1;transform:translateY(-50%)}
 .merge .from li:nth-child(2){transition-delay:.08s}.merge .from li:nth-child(3){transition-delay:.16s}.merge .from li:nth-child(4){transition-delay:.24s}.merge .from li:nth-child(5){transition-delay:.32s}
 
-/* ===== блок 4: не шаблон ===== */
-.own{padding:70px 20px 20px}
-.opanel{padding:56px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px var(--line) inset}
-.ohead{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
-.ohead .label{text-align:left}
-.ohead h2{margin-top:14px;font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.06em;font-weight:600;text-wrap:balance}
-.ohead h2 b{color:var(--grey);font-weight:600;margin-right:.06em}
-.ohead h2 .hl{color:var(--berry)}
-.ohead p{font-size:17px;line-height:1.5;color:#5a5a5a;max-width:440px;justify-self:end;text-wrap:pretty}
-.ohead p span{color:var(--ink)}
-.obody{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:48px;align-items:center}
 /* сравнение: шаблон vs своё */
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 24px 24px;border-radius:24px;background:var(--card)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:30px 6px 4px;height:calc(100% - 14px);align-items:center}
 .vs figure{display:flex;flex-direction:column;align-items:center;gap:12px}
-.vs figcaption{font-size:13px;font-weight:500;color:#5a5a5a;text-align:center}
-.vs figcaption b{display:block;color:var(--ink);font-weight:600}
-.vs .ph2{width:100%;max-width:230px;aspect-ratio:750/1624;border-radius:24px;padding:4px;background:#d9d9d6;position:relative}
-.vs .ph2.mine{background:#111;box-shadow:0 24px 44px -20px rgba(156,21,72,.5)}
+.vs figcaption{font-size:13px;font-weight:500;color:#8a8a8a;text-align:center}
+.vs figcaption b{display:block;color:#fff;font-weight:600}
+.vs .ph2{width:100%;max-width:190px;aspect-ratio:750/1624;border-radius:24px;padding:4px;background:#d9d9d6;position:relative}
+.vs .ph2.mine{background:#2a2a2a;box-shadow:0 24px 44px -20px rgba(156,21,72,.5)}
 .vs .ph2 img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:20px}
 /* нарисованный «шаблонный» экран */
 .tpl{height:100%;border-radius:20px;background:#fff;overflow:hidden;display:flex;flex-direction:column;font-size:clamp(8px,1.6vw,11px);color:#333;filter:saturate(.7)}
@@ -180,15 +168,14 @@ h1 .tg{color:var(--berry)}
 .tpl .row span{display:block;width:55%;height:.7em;border-radius:3px;background:#e6e6e6}
 .tpl .row em{font-style:normal;padding:.35em .8em;border-radius:.4em;background:#4A7BE0;color:#fff;font-size:.85em}
 .tpl .pw{margin-top:auto;padding:1em;text-align:center;font-size:.8em;color:#999;border-top:1px solid #eee}
-.vs .tag2{position:absolute;left:50%;top:-12px;transform:translateX(-50%);padding:5px 11px;border-radius:99px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;background:#fff;color:#777;box-shadow:0 0 0 1px var(--line) inset}
+.vs .tag2{position:absolute;z-index:2;left:50%;top:-12px;transform:translateX(-50%);padding:5px 11px;border-radius:99px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;background:#3a3a3a;color:#cfcfcf}
 .vs .mine .tag2{background:var(--blue);color:var(--berry);box-shadow:none}
-/* список: что делается под тебя */
-.made{list-style:none}
-.made li{display:grid;grid-template-columns:56px 1fr;gap:6px;padding:20px 0;border-bottom:1px solid var(--line)}
-.made li:first-child{padding-top:0}
-.made small{font-size:13px;color:var(--grey);padding-top:4px}
-.made b{display:block;font-size:20px;line-height:1.2;letter-spacing:-.03em;font-weight:600}
-.made p{margin-top:6px;font-size:15px;line-height:1.45;color:#5a5a5a}
+/* список: что входит */
+.made{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px;list-style:none}
+.made li{padding-top:18px;border-top:1px solid #2e2e2e}
+.made small{font-size:13px;color:#8a8a8a}
+.made b{display:block;margin-top:14px;font-size:19px;line-height:1.2;letter-spacing:-.03em;font-weight:600}
+.made p{margin-top:8px;font-size:15px;line-height:1.45;color:#a0a0a0}
 .brandline{display:flex;align-items:center;gap:16px;margin-top:40px;padding:22px 26px;border-radius:22px;background:var(--berry);color:#fff}
 .brandline .ast{width:22px;height:22px;fill:var(--blue)}
 .brandline p{font-size:clamp(18px,1.7vw,24px);line-height:1.3;letter-spacing:-.03em;font-weight:500}
@@ -235,32 +222,27 @@ h1 .tg{color:var(--berry)}
   .c4{align-self:stretch;margin-top:0;border-radius:22px;padding:14px}
   .c4 span{max-width:none}
   .sol{padding:44px 10px 10px}
-  .dpanel{grid-template-columns:1fr;gap:30px;padding:30px 18px 18px;border-radius:20px}
-  .dpanel h2{font-size:calc((100vw - 56px) / 9.6)}
-  .lead{margin-top:14px;font-size:16px}
-  .facts{grid-template-columns:1fr;margin-top:24px}
-  .facts li{display:grid;grid-template-columns:62px 1fr;column-gap:8px;padding:14px}
-  .facts small{grid-row:span 2;padding-top:2px}
-  .facts b{margin-top:0}
+  .dpanel{padding:30px 14px 14px;border-radius:20px}
+  .dhead{grid-template-columns:1fr;gap:14px;padding:0 4px}
+  .dpanel h2{font-size:calc((100vw - 48px) / 10.4)}
+  .lead{justify-self:start;font-size:16px}
+  .duo{grid-template-columns:1fr;margin-top:26px;gap:10px}
+  .dcard{padding:18px 14px;border-radius:18px}
+  .made{grid-template-columns:1fr;gap:0;margin-top:22px;padding:0 4px}
+  .made li{display:grid;grid-template-columns:86px 1fr;column-gap:6px;padding:16px 0}
+  .made small{grid-row:span 2;padding-top:3px}
+  .made b{margin-top:0;font-size:17px}
+  .made p{margin-top:4px;font-size:14px}
   .merge{height:auto;display:flex;flex-direction:column;align-items:center;gap:22px}
   .merge svg.lines{display:none}
   .from{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px}
   .from li{height:34px;font-size:13px;padding:0 13px}
   .merge .arrowdown{display:block}
-  .to{position:relative;top:auto;right:auto;transform:none;height:clamp(340px,100vw,440px);margin-top:10px}
-  .merge .to{transform:scale(.94)}.merge.on .to{transform:none}
+  .to{position:relative;top:auto;right:auto;transform:none;height:clamp(320px,92vw,420px);margin-top:4px}
+  .merge .to{transform:scale(.94)}.on .merge .to{transform:none}
   .order-m{order:-1}
-  .own{padding:44px 10px 10px}
-  .opanel{padding:30px 14px 14px;border-radius:20px}
-  .ohead{grid-template-columns:1fr;gap:14px;padding:0 4px}
-  .ohead h2{font-size:calc((100vw - 48px) / 9.4)}
-  .ohead p{justify-self:start;font-size:16px}
-  .obody{grid-template-columns:1fr;gap:28px;margin-top:26px}
-  .vs{padding:24px 12px 16px;gap:10px;border-radius:18px}
+  .vs{padding:26px 0 4px;gap:10px}
   .vs .ph2{border-radius:20px}.vs .ph2 img,.tpl{border-radius:17px}
-  .made{padding:0 4px}
-  .made li{grid-template-columns:44px 1fr;padding:16px 0}
-  .made b{font-size:18px}
   .brandline{margin-top:24px;padding:18px;gap:12px;border-radius:18px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -344,60 +326,54 @@ h1 .tg{color:var(--berry)}
   </div>
 </section>
 
-<!-- ===== 3. решение ===== -->
+<!-- ===== 3. решение: всё в одном + не шаблон ===== -->
 <section class="sol" id="solution">
   <div class="dpanel">
-    <div class="rv">
-      <span class="label">[решение]</span>
-      <h2><b>//</b>Сайт, личный бренд и запись. В&nbsp;одном приложении</h2>
-      <p class="lead"><span>Это как сайт, только без лишнего шага.</span> Не нужно делать сайт, а потом вести клиентов в директ или чужой сервис записи. Всё в одном месте, всё твоё, и живёт прямо в Telegram, где клиенты и так проводят каждый день.</p>
-      <ul class="facts">
-        <li><small>[сайт]</small><b>Всё о тебе</b><p>Работы, прайс, отзывы, адрес и контакты</p></li>
-        <li><small>[бренд]</small><b>Твой стиль</b><p>Дизайн под твою эстетику, а не шаблон сервиса</p></li>
-        <li><small>[запись]</small><b>Сразу записаться</b><p>Клиент выбирает услугу и свободное окошко сам</p></li>
-      </ul>
+    <div class="dhead rv">
+      <div><span class="label">[решение]</span>
+      <h2><b>//</b>Сайт, личный бренд и запись в&nbsp;одном приложении. <span class="tg">Сделанном под&nbsp;тебя</span></h2></div>
+      <p class="lead"><span>Это как сайт, только без лишнего шага.</span> Не нужно делать сайт, а потом вести клиентов в директ или сервис записи, где все мастера выглядят одинаково. Здесь всё в одном месте и всё твоё: дизайн я разрабатываю с нуля, а не собираю из шаблона.</p>
     </div>
-    <div class="merge rv" id="merge">
-      <svg class="lines" id="lines" aria-hidden="true"></svg>
-      <ul class="from" id="from">
-        <li>сайт</li>
-        <li>таплинк</li>
-        <li>прайс в хайлайтс</li>
-        <li>директ</li>
-        <li><s>чужой сервис записи</s></li>
-      </ul>
-      <div class="to" id="to"><span class="yours">[всё твоё]</span><img src="img/screen-main.jpg" alt="Главный экран мини-приложения мастера" loading="lazy"></div>
-    </div>
-  </div>
-</section>
 
-<!-- ===== 4. не шаблон ===== -->
-<section class="own" id="own">
-  <div class="opanel">
-    <div class="ohead rv">
-      <div><span class="label">[не шаблон]</span><h2><b>//</b>Разрабатываю под тебя, а&nbsp;не&nbsp;собираю <span class="hl">из&nbsp;шаблона</span></h2></div>
-      <p><span>В сервисах записи все мастера выглядят одинаково:</span> одни кнопки, одни цвета и чужой логотип внизу. Твоё приложение я проектирую с нуля, как сайт для личного бренда.</p>
-    </div>
-    <div class="obody">
-      <div class="vs rv">
-        <figure>
-          <div class="ph2"><span class="tag2">шаблон</span>
-            <div class="tpl" aria-hidden="true"><div class="tb">Онлайн-запись</div><div class="pr"><i></i><div style="flex:1"><span style="width:70%"></span><span style="width:45%"></span></div></div><div class="row"><span></span><em>Выбрать</em></div><div class="row"><span></span><em>Выбрать</em></div><div class="row"><span></span><em>Выбрать</em></div><div class="row"><span></span><em>Выбрать</em></div><div class="pw">работает на сервисе записи</div></div>
-          </div>
-          <figcaption><b>Типичный сервис записи</b>как у сотен мастеров</figcaption>
-        </figure>
-        <figure class="mine">
-          <div class="ph2 mine"><span class="tag2">твоё</span><img src="img/screen-main.jpg" alt="Приложение мастера в собственном стиле" loading="lazy"></div>
-          <figcaption><b>Своё приложение</b>в стиле мастера</figcaption>
-        </figure>
+    <div class="duo">
+      <div class="dcard rv">
+        <span class="dl">[всё в одном]</span>
+        <div class="merge" id="merge">
+          <svg class="lines" id="lines" aria-hidden="true"></svg>
+          <ul class="from" id="from">
+            <li>сайт</li>
+            <li>таплинк</li>
+            <li>прайс в хайлайтс</li>
+            <li>директ</li>
+            <li><s>сервис записи</s></li>
+          </ul>
+          <div class="to" id="to"><img src="img/screen-main.jpg" alt="Главный экран мини-приложения мастера" loading="lazy"></div>
+        </div>
       </div>
-      <ul class="made rv">
-        <li><small>[01]</small><div><b>Дизайн под твою эстетику</b><p>Цвета, шрифты и настроение как в твоём профиле. Клиент сразу узнаёт тебя.</p></div></li>
-        <li><small>[02]</small><div><b>Твои фото, логотип и тексты</b><p>Никаких стоковых картинок и чужих формулировок.</p></div></li>
-        <li><small>[03]</small><div><b>Структура под твои услуги</b><p>Твои категории, длительности процедур, бонусы и правила записи.</p></div></li>
-        <li><small>[04]</small><div><b>Без чужих логотипов</b><p>Клиент видит только тебя, а не сервис, через который записывается.</p></div></li>
-      </ul>
+      <div class="dcard rv">
+        <span class="dl">[и не шаблон]</span>
+        <div class="vs">
+          <figure>
+            <div class="ph2"><span class="tag2">шаблон</span>
+              <div class="tpl" aria-hidden="true"><div class="tb">Онлайн-запись</div><div class="pr"><i></i><div style="flex:1"><span style="width:70%"></span><span style="width:45%"></span></div></div><div class="row"><span></span><em>Выбрать</em></div><div class="row"><span></span><em>Выбрать</em></div><div class="row"><span></span><em>Выбрать</em></div><div class="row"><span></span><em>Выбрать</em></div><div class="pw">работает на сервисе записи</div></div>
+            </div>
+            <figcaption><b>Сервис записи</b>как у сотен мастеров</figcaption>
+          </figure>
+          <figure class="mine">
+            <div class="ph2 mine"><span class="tag2">твоё</span><img src="img/screen-main.jpg" alt="Приложение мастера в собственном стиле" loading="lazy"></div>
+            <figcaption><b>Своё приложение</b>в стиле мастера</figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
+
+    <ul class="made rv">
+      <li><small>[сайт]</small><b>Всё о тебе</b><p>Работы, прайс, отзывы, адрес и контакты на одном экране.</p></li>
+      <li><small>[бренд]</small><b>Дизайн под твою эстетику</b><p>Твои цвета, шрифты, фото и логотип. Клиент сразу узнаёт тебя.</p></li>
+      <li><small>[запись]</small><b>Сразу записаться</b><p>Клиент сам выбирает услугу и свободное окошко, без переписки.</p></li>
+      <li><small>[только ты]</small><b>Без чужих логотипов</b><p>Клиент видит тебя, а не сервис, через который записывается.</p></li>
+    </ul>
+
     <div class="brandline rv"><svg class="ast"><use href="#ast"/></svg><p>Клиент запоминает не сервис записи, а <span>тебя</span>. Так приложение работает на&nbsp;твой личный бренд.</p></div>
   </div>
 </section>
