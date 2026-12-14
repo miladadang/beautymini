@@ -189,6 +189,44 @@ h1 .tg{color:var(--berry)}
 .brandline p{font-size:clamp(16px,1.35vw,20px);line-height:1.3;letter-spacing:-.03em;font-weight:500}
 .brandline p span{color:var(--blue)}
 
+/* ===== блок 4: форматы и цены ===== */
+.prices{padding:70px 20px 20px}
+.prpanel{padding:56px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px var(--line) inset}
+.prhead{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.prhead .label{text-align:left}
+.prhead h2{margin-top:14px;font-size:clamp(40px,5vw,76px);line-height:1;letter-spacing:-.06em;font-weight:600}
+.prhead h2 b{color:var(--grey);font-weight:600;margin-right:.06em}
+.first{justify-self:end;max-width:470px;padding:22px;border-radius:22px;background:var(--soft)}
+.first .top10{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.first .top10 b{font-size:17px;letter-spacing:-.03em;font-weight:600}
+.first .cnt{display:flex;align-items:center;gap:10px;font-size:13px;color:#5a5a5a;white-space:nowrap}
+.first .cnt strong{color:var(--berry);font-weight:600}
+.first p{margin-top:10px;font-size:14px;line-height:1.45;color:#5a5a5a;text-wrap:pretty}
+.first .dots i{background:#dcdcd9}.first .dots i.taken{background:var(--berry)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px;list-style:none}
+.plan{position:relative;display:flex;flex-direction:column;padding:26px 24px 24px;border-radius:24px;background:var(--soft)}
+.plan.pop{background:var(--ink);color:#fff}
+.plan .badge2{position:absolute;right:20px;top:22px;padding:6px 12px;border-radius:99px;background:var(--blue);color:var(--berry);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.plan .nm{font-size:13px;color:#5a5a5a}
+.plan.pop .nm{color:#9a9a9a}
+.plan h3{margin-top:6px;font-size:30px;letter-spacing:-.05em;font-weight:600}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:22px;flex-wrap:wrap}
+.price .now{font-size:clamp(30px,2.6vw,40px);letter-spacing:-.05em;font-weight:600;font-variant-numeric:tabular-nums}
+.price .old{font-size:17px;color:var(--grey);text-decoration:line-through}
+.price .tbd{font-size:20px;color:var(--grey);font-weight:500}
+.price small{display:block;width:100%;font-size:12px;color:var(--grey)}
+.plan ul{list-style:none;margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.plan.pop ul{border-color:#2e2e2e}
+.plan li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15px;line-height:1.4}
+.plan li svg{width:20px;height:20px;margin-top:1px}
+.plan li.inc{color:#5a5a5a}
+.plan.pop li.inc{color:#9a9a9a}
+.ask{margin-top:auto;padding-top:26px}
+.ask span{display:flex;align-items:center;justify-content:center;height:48px;border-radius:12px;border:1px dashed #c9c9c6;font-size:13px;font-weight:500;color:#5a5a5a;text-align:center}
+.ask span b{color:var(--ink);font-weight:600;margin:0 .3em}
+.plan.pop .ask span{border-color:#3a3a3a;color:#9a9a9a}
+.plan.pop .ask span b{color:#fff}
+
 /* появление при скролле */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none}
@@ -249,6 +287,16 @@ h1 .tg{color:var(--berry)}
   .merge{gap:14px;padding:6px 0 8px}
   .to{position:relative;top:auto;right:auto;transform:none;height:52px;font-size:16px}
   .merge .to{transform:scale(.94)}.on .merge .to{transform:none}
+  .prices{padding:44px 10px 10px}
+  .prpanel{padding:30px 14px 14px;border-radius:20px}
+  .prhead{grid-template-columns:1fr;gap:20px}
+  .prhead > div:first-child{padding:0 4px}
+  .prhead h2{font-size:calc((100vw - 48px) / 6.6)}
+  .first{justify-self:stretch;max-width:none;padding:18px 16px;border-radius:18px}
+  .first .top10{flex-direction:column;align-items:flex-start;gap:8px}
+  .plans{grid-template-columns:1fr;gap:10px;margin-top:10px}
+  .plan{padding:22px 18px 18px;border-radius:20px}
+  .plan h3{font-size:26px}
   .order-m{order:-1}
   .vs{padding:50px 0 4px;gap:10px}
   .vs .ph2{border-radius:20px}.vs .ph2 img,.tpl{border-radius:17px}
@@ -290,7 +338,7 @@ h1 .tg{color:var(--berry)}
       <div class="about">
         <div class="acts">
           <a class="btn" href="#prices">хочу такое</a>
-          <a class="how" href="#how">как это работает</a>
+          <a class="how" href="#solution">как это работает</a>
         </div>
         <p><span>Сайт, личный бренд и онлайн-запись в одном приложении.</span> Дизайн разрабатываю под тебя, без шаблонов. Клиент открывает его в одно касание прямо в Telegram.</p>
       </div>
@@ -388,12 +436,32 @@ h1 .tg{color:var(--berry)}
   </div>
 </section>
 
+<!-- ===== 4. форматы и цены ===== -->
+<section class="prices" id="prices">
+  <div class="prpanel">
+    <div class="prhead rv">
+      <div><span class="label">[форматы и цены]</span><h2><b>//</b>Форматы</h2></div>
+      <div class="first">
+        <div class="top10"><b>Первые 10 мастеров по стартовой цене</b><span class="cnt"><span class="dots" id="dots2"></span>осталось <strong id="left2">7</strong> из <span id="total2">10</span></span></div>
+        <p>Мини-приложения это новое направление в моей работе, и мне важно собрать первые кейсы. Поэтому первых 10 мастеров беру по стартовой цене, а взамен прошу отзыв и разрешение показать работу в портфолио. Потом цены вырастут.</p>
+      </div>
+    </div>
+    <ul class="plans rv" id="plans"></ul>
+  </div>
+</section>
+
 <script>
 /* ===== всё, что меняется руками, — здесь ===== */
 var CONFIG={
   placesTotal:10,
   placesLeft:7,          // сколько мест по стартовой цене осталось (только реальное число)
   currency:'₽',
+  startBooking:false,    // входит ли онлайн-запись в «Старт»
+  plans:[                // цены: price — стартовая, old — обычная (зачёркнутая). Пусто — покажется «[цена]»
+    {name:'Старт',    price:null, old:null},
+    {name:'Стандарт', price:null, old:null, popular:true},
+    {name:'Премиум',  price:null, old:null}
+  ],
   screens:[              // карточки ленты: картинка, метка, подпись курсивом + обычным
     {src:'img/screen-main.jpg',     lab:'главная',  it:'Всё о мастере',   tx:'на одном экране'},
     {src:'img/screen-services.jpg', lab:'прайс',    it:'Услуги и цены',   tx:'с длительностью'},
@@ -424,6 +492,30 @@ var STILL=matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   set.forEach(function(s){track.appendChild(make(s,false))});
   set.forEach(function(s){track.appendChild(make(s,true))});
+})();
+
+/* тарифы */
+(function(){
+  var C=CONFIG,cur=C.currency;
+  function fmt(n){return n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' '+cur}
+  var feats=[
+    ['Главная: кто ты, чем занимаешься, адрес','Работы и прайс','Дизайн в твоих цветах, шрифтах и с твоими фото'].concat(C.startBooking?['Онлайн-запись']:[]),
+    ['Всё из «Старт»','Онлайн-запись со свободными окошками','Время процедуры считается само','Клиент записывается сам, без переписки'],
+    ['Всё из «Стандарт»','Программа лояльности, например каждый 5-й визит со скидкой 15%','Полностью уникальный дизайн под твой бренд']
+  ];
+  var ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><path d="m8 12.5 2.6 2.5L16 9.5"/></svg>';
+  document.getElementById('plans').innerHTML=C.plans.map(function(p,i){
+    var pr=p.price?'<span class="now">'+fmt(p.price)+'</span>'+(p.old?'<span class="old">'+fmt(p.old)+'</span>':'')+'<small>стартовая цена для первых 10</small>':'<span class="tbd">[цена]</span>';
+    return '<li class="plan'+(p.popular?' pop':'')+'">'+(p.popular?'<span class="badge2">популярный</span>':'')+
+      '<span class="nm">['+String(i+1).padStart(2,'0')+']</span><h3>'+p.name+'</h3><div class="price">'+pr+'</div>'+
+      '<ul>'+feats[i].map(function(f){return '<li class="'+(f.indexOf('Всё из')===0?'inc':'')+'">'+ok+'<span>'+f+'</span></li>'}).join('')+'</ul>'+
+      '<div class="ask"><span>напиши мне в директ<b>«'+p.name+'»</b></span></div></li>';
+  }).join('');
+  // места во втором счётчике
+  document.getElementById('left2').textContent=C.placesLeft;
+  document.getElementById('total2').textContent=C.placesTotal;
+  var d=document.getElementById('dots2'),taken=C.placesTotal-C.placesLeft;
+  for(var i=0;i<C.placesTotal;i++){var e=document.createElement('i');if(i<taken)e.className='taken';d.appendChild(e)}
 })();
 
 /* схема в блоке «Решение»: линии от каждой плашки к телефону */
