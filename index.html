@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Своё приложение для записи — прямо в Telegram</title>
-<meta name="description" content="Мини-приложение в Telegram для бьюти-мастера: работы, прайс и онлайн-запись в одном месте. Клиентка открывает в одно касание, без скачиваний и регистраций.">
+<meta name="description" content="Мини-приложение в Telegram для бьюти-мастера: работы, прайс и онлайн-запись в одном месте. Клиент открывает в одно касание, без скачиваний и регистраций.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Своё приложение для записи — прямо в Telegram">
 <meta property="og:description" content="Работы, прайс и онлайн-запись в одном месте. Без скачиваний и регистраций.">
@@ -117,6 +117,40 @@ h1 .tg{color:var(--berry)}
 .c4 span{font-size:14px;line-height:1.3;max-width:230px}
 .c4 b{font-weight:600}
 
+/* ===== блок 3: решение (тёмный) ===== */
+.sol{padding:70px 20px 20px}
+.dpanel{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;padding:56px;border-radius:28px;background:var(--ink);color:#fff;overflow:hidden}
+.dpanel .label{text-align:left;color:#9a9a9a}
+.dpanel h2{margin-top:14px;font-size:clamp(36px,4.2vw,62px);line-height:1.02;letter-spacing:-.055em;font-weight:600;text-wrap:balance}
+.dpanel h2 b{color:#5f5f5f;font-weight:600;margin-right:.06em}
+.dpanel h2 .tg{color:var(--blue)}
+.lead{margin-top:22px;max-width:470px;font-size:17px;line-height:1.5;color:#b5b5b5;text-wrap:pretty}
+.lead span{color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:40px;list-style:none}
+.facts li{padding:16px 14px 18px;border-radius:18px;background:#1d1d1d;box-shadow:0 0 0 1px #262626 inset}
+.facts small{font-size:12px;color:#7a7a7a}
+.facts b{display:block;margin-top:22px;font-size:16px;line-height:1.2;letter-spacing:-.03em;font-weight:600}
+.facts p{margin-top:6px;font-size:13px;line-height:1.4;color:#9a9a9a}
+/* схема: много ссылок → одно приложение */
+.merge{position:relative;height:500px}
+.merge svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.merge path{fill:none;stroke:#3a3a3a;stroke-width:1.5;stroke-dasharray:4 5}
+.merge path.hl{stroke:var(--berry);stroke-dasharray:none;stroke-width:2}
+.from{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-around;list-style:none}
+.from li{height:38px;padding:0 16px;border-radius:99px;display:flex;align-items:center;font-size:14px;font-weight:500;color:#d6d6d6;background:#1d1d1d;box-shadow:0 0 0 1px #2c2c2c inset;white-space:nowrap}
+.from li s{color:#777}
+.to{position:absolute;right:0;top:50%;transform:translateY(-50%);height:440px;aspect-ratio:750/1624;border-radius:30px;padding:5px;background:#2a2a2a;box-shadow:0 30px 60px -20px rgba(156,21,72,.45)}
+.to img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px}
+.to .yours{position:absolute;left:50%;top:-16px;transform:translateX(-50%);padding:7px 14px;border-radius:99px;background:var(--blue);color:var(--berry);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+/* анимация схемы */
+.merge .from li{opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.merge path{stroke-dashoffset:0;opacity:0;transition:opacity .8s}
+.merge .to{opacity:0;transform:translateY(-50%) scale(.94);transition:opacity .7s .9s,transform .9s .9s cubic-bezier(.2,.7,.2,1)}
+.merge.on .from li{opacity:1;transform:none}
+.merge.on path{opacity:1;transition-delay:.6s}
+.merge.on .to{opacity:1;transform:translateY(-50%)}
+.merge .from li:nth-child(2){transition-delay:.08s}.merge .from li:nth-child(3){transition-delay:.16s}.merge .from li:nth-child(4){transition-delay:.24s}.merge .from li:nth-child(5){transition-delay:.32s}
+
 /* появление при скролле */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none}
@@ -157,8 +191,25 @@ h1 .tg{color:var(--berry)}
   .pc{position:static;width:auto}
   .c4{align-self:stretch;margin-top:0;border-radius:22px;padding:14px}
   .c4 span{max-width:none}
+  .sol{padding:44px 10px 10px}
+  .dpanel{grid-template-columns:1fr;gap:30px;padding:30px 18px 18px;border-radius:20px}
+  .dpanel h2{font-size:calc((100vw - 56px) / 9.6)}
+  .lead{margin-top:14px;font-size:16px}
+  .facts{grid-template-columns:1fr;margin-top:24px}
+  .facts li{display:grid;grid-template-columns:44px 1fr;column-gap:8px;padding:14px}
+  .facts small{grid-row:span 2;padding-top:2px}
+  .facts b{margin-top:0}
+  .merge{height:auto;display:flex;flex-direction:column;align-items:center;gap:22px}
+  .merge svg.lines{display:none}
+  .from{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px}
+  .from li{height:34px;font-size:13px;padding:0 13px}
+  .merge .arrowdown{display:block}
+  .to{position:relative;top:auto;right:auto;transform:none;height:clamp(340px,100vw,440px);margin-top:10px}
+  .merge .to{transform:scale(.94)}.merge.on .to{transform:none}
+  .order-m{order:-1}
 }
 @media (prefers-reduced-motion:reduce){
+  .merge .from li,.merge path,.merge .to{transition:none;opacity:1}
   .ast,.st,.bar i{animation:none}
   .rv{opacity:1;transform:none;transition:none}
 }
@@ -186,7 +237,7 @@ h1 .tg{color:var(--berry)}
       <div class="seats cap"><svg class="ast"><use href="#ast"/></svg><span class="dots" id="dots"></span><span>по стартовой цене <br class="mbr">осталось <b id="left">7</b> из <span id="total">10</span> мест</span></div>
       <h1>
         <span class="l1"><b>//</b>Своё приложение <span class="st"><img src="img/milada.jpg" alt=""></span></span>
-        <span class="l2">для записи клиенток</span>
+        <span class="l2">для записи клиентов</span>
         <span class="l3">прямо в <span class="tg">Telegram</span> <span class="st b"><svg><use href="#plane"/></svg></span></span>
       </h1>
       <div class="about">
@@ -194,7 +245,7 @@ h1 .tg{color:var(--berry)}
           <a class="btn" href="#prices">хочу такое</a>
           <a class="how" href="#how">как это работает</a>
         </div>
-        <p><span>Работы, прайс и онлайн-запись в одном месте.</span> Клиентка открывает в одно касание, без скачиваний и регистраций.</p>
+        <p><span>Работы, прайс и онлайн-запись в одном месте.</span> Клиент открывает в одно касание, без скачиваний и регистраций.</p>
       </div>
     </div>
 
@@ -238,6 +289,33 @@ h1 .tg{color:var(--berry)}
   </div>
 </section>
 
+<!-- ===== 3. решение ===== -->
+<section class="sol" id="solution">
+  <div class="dpanel">
+    <div class="rv">
+      <span class="label">[решение]</span>
+      <h2><b>//</b>А можно, чтобы всё было в одном месте — и всё твоё</h2>
+      <p class="lead"><span>Это как сайт, только без лишнего шага.</span> Не нужно делать сайт, а потом вести клиентов в чужие сервисы. Твоё приложение живёт прямо в Telegram — там, где клиенты и так сидят каждый день.</p>
+      <ul class="facts">
+        <li><small>[01]</small><b>Одна ссылка вместо пяти</b><p>Работы, прайс и свободное время на одном экране</p></li>
+        <li><small>[02]</small><b>Твой дизайн, а не шаблон</b><p>Цвета, шрифты и фото под твой бренд</p></li>
+        <li><small>[03]</small><b>Без скачиваний</b><p>Открывается внутри Telegram в одно касание</p></li>
+      </ul>
+    </div>
+    <div class="merge rv" id="merge">
+      <svg class="lines" id="lines" aria-hidden="true"></svg>
+      <ul class="from" id="from">
+        <li>сайт</li>
+        <li>таплинк</li>
+        <li>прайс в хайлайтс</li>
+        <li>директ</li>
+        <li><s>чужой сервис записи</s></li>
+      </ul>
+      <div class="to" id="to"><span class="yours">[всё твоё]</span><img src="img/screen-main.jpg" alt="Главный экран мини-приложения мастера" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
 <script>
 /* ===== всё, что меняется руками, — здесь ===== */
 var CONFIG={
@@ -274,6 +352,21 @@ var STILL=matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   set.forEach(function(s){track.appendChild(make(s,false))});
   set.forEach(function(s){track.appendChild(make(s,true))});
+})();
+
+/* схема в блоке «Решение»: линии от каждой плашки к телефону */
+(function(){
+  var box=document.getElementById('merge'),svg=document.getElementById('lines'),to=document.getElementById('to');
+  function draw(){
+    if(innerWidth<=900){svg.innerHTML='';return}
+    var b=box.getBoundingClientRect(),t=to.getBoundingClientRect(),tx=t.left-b.left,ty=t.top-b.top+t.height*.5,d='';
+    var items=[].slice.call(document.querySelectorAll('#from li'));
+    svg.innerHTML=items.map(function(li,i){
+      var r=li.getBoundingClientRect(),x=r.right-b.left+6,y=r.top-b.top+r.height/2,mx=(x+tx)/2;
+      return '<path'+(i===items.length-1?'':'')+' d="M'+x+' '+y+' C'+mx+' '+y+' '+mx+' '+ty+' '+(tx-8)+' '+ty+'"/>';
+    }).join('')+'<path class="hl" d="M'+(tx-60)+' '+ty+' L'+(tx-8)+' '+ty+'"/>';
+  }
+  draw();addEventListener('resize',draw);if(document.fonts)document.fonts.ready.then(draw);
 })();
 
 /* появление при скролле + счётчик непрочитанных */
