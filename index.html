@@ -11,10 +11,13 @@
 <meta property="og:image" content="img/og.jpg">
 <meta name="theme-color" content="#ffffff">
 <!-- TODO перед публикацией: положить Inter в папку fonts/ (без Google), чтобы не передавать IP посетителей -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 /* цвета и шрифт — как на сайте-портфолио */
+@font-face{font-family:'Inter';src:url(fonts/Inter-Regular.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/Inter-Medium.ttf) format('truetype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/Inter-SemiBold.ttf) format('truetype');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/Inter-Bold.ttf) format('truetype');font-weight:700;font-style:normal;font-display:swap}
 :root{--ink:#111;--grey:#8C8C8C;--card:#EDEDEB;--soft:#F6F6F4;--line:#E2E2DF;--berry:#9C1548;--blue:#CFE6F7}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -43,7 +46,7 @@ em{font-style:normal}
 /* шапка из отдельных плашек */
 .nav{position:sticky;top:12px;z-index:50;display:flex;align-items:center;gap:6px;padding:10px;border-radius:18px;margin:12px 32px 0;background:rgba(246,246,244,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--line) inset,0 10px 30px -18px rgba(0,0,0,.25)}
 .nav .brand{display:flex;align-items:center;gap:10px;padding-left:6px;margin-right:auto}
-.nav .brand b{font-weight:800;font-size:17px;letter-spacing:-.06em}
+.nav .brand b{font-weight:700;font-size:17px;letter-spacing:-.06em}
 .nav .brand small{font-size:9px;line-height:1.15;color:var(--grey);text-transform:uppercase;letter-spacing:.04em;margin-left:14px}
 .nav .chip.k{background:var(--ink);color:#fff;border-color:var(--ink);transition:.2s}
 .nav .chip.k:hover{background:var(--berry);border-color:var(--berry)}
@@ -586,7 +589,6 @@ h1 .tg{color:var(--berry)}
     <div class="mecard m-folder"><img src="img/folder.png" alt="" loading="lazy"><span>Новый проект</span></div>
     <div class="mecard m-shot"><img src="img/screen-main.jpg" alt="" loading="lazy"></div>
 
-    <div class="mecard m-stat">30+ проектов · клиенты из 7+ стран</div>
 
     <div class="mecard m-about"><b>Я Милада, веб-дизайнер.</b><br>Делаю сайты и мини-приложения под ключ: от идеи и дизайна до запуска. Работаю с мастерами, студиями и брендами.</div>
 
