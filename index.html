@@ -203,35 +203,38 @@ h1 .tg{color:var(--berry)}
 .first .cnt strong{color:var(--berry);font-weight:600}
 .first p{margin-top:10px;font-size:14px;line-height:1.45;color:#5a5a5a;text-wrap:pretty}
 .first .dots i{background:#dcdcd9}.first .dots i.taken{background:var(--berry)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px;list-style:none}
-.plan{position:relative;display:flex;flex-direction:column;padding:26px 24px 24px;border-radius:24px;background:var(--soft)}
-.plan.pop{background:var(--ink);color:#fff}
-.plan .badge2{position:absolute;right:20px;top:22px;padding:6px 12px;border-radius:99px;background:var(--blue);color:var(--berry);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
-.plan .nm{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--berry)}
-.plan.pop .nm{color:var(--blue)}
-.plan h3{margin-top:8px;font-size:26px;line-height:1.1;letter-spacing:-.045em;font-weight:600;padding-right:110px}
-.plan .about{margin-top:16px;font-size:15px;line-height:1.45;color:#5a5a5a;text-wrap:pretty}
-.plan.pop .about{color:#a8a8a8}
-.plan .inc2{margin-top:20px;font-size:14px;font-weight:600}
-.plan .inc2 + ul{margin-top:12px}
-.price{display:flex;align-items:baseline;gap:10px;margin-top:22px;flex-wrap:wrap}
-.price .now{font-size:clamp(30px,2.6vw,40px);letter-spacing:-.05em;font-weight:600;font-variant-numeric:tabular-nums}
-.price .old{font-size:17px;color:var(--grey);text-decoration:line-through}
-.price .tbd{font-size:20px;color:var(--grey);font-weight:500}
-.price small{display:block;width:100%;font-size:12px;color:var(--grey)}
-.plan ul{list-style:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
-.plan.pop ul{border-color:#2e2e2e}
-.plan .inc2 + ul{border-top:0;padding-top:0}
-.plan li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:14.5px;line-height:1.4}
-.plan li svg{width:18px;height:18px;margin-top:1px}
-.ask{margin-top:auto;padding-top:26px;display:flex;flex-direction:column;gap:10px}
-.serv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 0 4px;border-top:1px solid var(--line);font-size:14px;color:#5a5a5a}
-.serv b{color:var(--ink);font-weight:600;font-size:15px}
-.plan.pop .serv{border-color:#2e2e2e;color:#9a9a9a}.plan.pop .serv b{color:#fff}
-.ask .dm{display:flex;align-items:center;justify-content:center;height:48px;border-radius:12px;border:1px dashed #c9c9c6;font-size:13px;font-weight:500;color:#5a5a5a;text-align:center}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr;gap:0 12px;margin-top:40px;list-style:none}
+.plans .plan{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+.plan{--bg:var(--berry);--fg:#fff;--mut:rgba(255,255,255,.72);--acc:var(--blue);--tick:var(--berry);
+  position:relative;display:flex;flex-direction:column;padding:8px;border-radius:30px;background:var(--soft)}
+.plan.t2{--bg:var(--blue);--fg:var(--ink);--mut:#46607a;--acc:var(--berry);--tick:#3f7fb4}
+.plan.t3{--bg:var(--ink);--fg:#fff;--mut:#9a9a9a;--acc:var(--blue);--tick:var(--ink)}
+.phead{position:relative;overflow:hidden;padding:24px 22px 22px;border-radius:24px;background:var(--bg);color:var(--fg)}
+.plan.t1 .phead{background:radial-gradient(120% 90% at 100% 0%,#c22b63 0%,var(--berry) 55%,#6f0f33 100%)}
+.plan.t2 .phead{background:radial-gradient(120% 90% at 100% 0%,#eef7fd 0%,var(--blue) 55%,#b3d5ef 100%)}
+.plan.t3 .phead{background:radial-gradient(120% 90% at 100% 0%,#2c2c2c 0%,var(--ink) 60%)}
+.ghost{position:absolute;right:-8px;bottom:-34px;font-size:170px;line-height:1;font-weight:700;letter-spacing:-.08em;color:currentColor;opacity:.07;pointer-events:none}
+.plan .badge2{position:absolute;right:18px;top:20px;padding:6px 12px;border-radius:99px;background:var(--acc);color:var(--berry);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.plan .nm{position:relative;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--acc)}
+.plan h3{position:relative;margin-top:10px;font-size:26px;line-height:1.1;letter-spacing:-.045em;font-weight:600;padding-right:90px}
+.price{position:relative;display:flex;align-items:baseline;gap:10px;margin-top:26px;flex-wrap:wrap}
+.price .now{font-size:clamp(32px,2.8vw,42px);letter-spacing:-.055em;font-weight:600;font-variant-numeric:tabular-nums}
+.price .old{font-size:16px;color:var(--mut);text-decoration:line-through}
+.pil{position:relative;display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--fg) 12%,transparent);font-size:11.5px;font-weight:500}
+.plan .about{position:relative;margin-top:16px;font-size:14.5px;line-height:1.45;color:var(--mut);text-wrap:pretty}
+.pbody{display:flex;flex-direction:column;flex:1;padding:20px 14px 8px}
+.plan .inc2{font-size:14px;font-weight:600;margin-bottom:12px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.plan li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:14.5px;line-height:1.4}
+.plan li i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--tick) 14%,transparent);color:var(--tick)}
+.plan li svg{width:12px;height:12px}
+.ask{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:8px}
+.serv{padding:14px 16px;border-radius:16px;background:#fff}
+.serv div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:#5a5a5a}
+.serv b{color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap}
+.serv p{margin-top:6px;font-size:12px;line-height:1.4;color:var(--grey)}
+.ask .dm{display:flex;align-items:center;justify-content:center;height:46px;border-radius:14px;border:1px dashed #c9c9c6;font-size:13px;font-weight:500;color:#5a5a5a;text-align:center}
 .ask .dm b{color:var(--ink);font-weight:600;margin:0 .3em}
-.plan.pop .ask .dm{border-color:#3a3a3a;color:#9a9a9a}
-.plan.pop .ask .dm b{color:#fff}
 
 /* появление при скролле */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -300,9 +303,13 @@ h1 .tg{color:var(--berry)}
   .prhead h2{font-size:calc((100vw - 48px) / 10.4)}
   .first{justify-self:stretch;max-width:none;padding:18px 16px;border-radius:18px}
   .first .top10{flex-direction:column;align-items:flex-start;gap:8px}
-  .plans{grid-template-columns:1fr;gap:10px;margin-top:10px}
-  .plan{padding:22px 18px 18px;border-radius:20px}
+  .plans{grid-template-columns:1fr;grid-template-rows:none;gap:10px;margin-top:10px}
+  .plans .plan{display:flex;grid-row:auto}
+  .plan{padding:6px;border-radius:24px}
+  .phead{padding:22px 18px 20px;border-radius:19px}
   .plan h3{font-size:23px}
+  .pbody{padding:18px 12px 6px}
+  .ghost{font-size:140px}
   .order-m{order:-1}
   .vs{padding:50px 0 4px;gap:10px}
   .vs .ph2{border-radius:20px}.vs .ph2 img,.tpl{border-radius:17px}
@@ -448,8 +455,8 @@ h1 .tg{color:var(--berry)}
     <div class="prhead rv">
       <div><span class="label">[тарифы]</span><h2><b>//</b>Тарифы на индивидуальную разработку собственного приложения</h2></div>
       <div class="first">
-        <div class="top10"><b>Пилотная стоимость для первых 10 клиентов</b><span class="cnt"><span class="dots" id="dots2"></span>осталось <strong id="left2">7</strong> из <span id="total2">10</span></span></div>
-        <p>Мини-приложения это новое направление в моей работе, и мне важно собрать первые кейсы. Поэтому первых 10 клиентов беру по пилотной стоимости, а взамен прошу отзыв и разрешение показать работу в портфолио. Потом цены вырастут.</p>
+        <div class="top10"><b>Пилотная стоимость для первых 10 бьюти-мастеров</b><span class="cnt"><span class="dots" id="dots2"></span>осталось <strong id="left2">7</strong> из <span id="total2">10</span></span></div>
+        <p>Первых 10 мастеров беру по пилотной сниженной стоимости, потом цены вырастут. Взамен прошу отзыв и разрешение показать работу в портфолио.</p>
       </div>
     </div>
     <ul class="plans rv" id="plans"></ul>
@@ -462,14 +469,15 @@ var CONFIG={
   placesTotal:10,
   placesLeft:7,          // сколько мест по пилотной цене осталось (только реальное число)
   currency:'₽',
-  plans:[               // old — обычная цена (зачёркнута), price — пилотная, service — обслуживание в месяц
-    {code:'Personal', for:'Для частного мастера', old:20000, price:15000, service:'690 ₽/мес.', main:true,
+  serviceNote:'Сервер, на котором хранится приложение и база клиентов, хостинг, обновления и техподдержка',
+  plans:[               // exact:true — цена без «от»; old — обычная цена (зачёркнута), price — пилотная, service — обслуживание в месяц
+    {code:'Personal', for:'Для частного мастера', old:20000, price:15990, exact:true, service:'690 ₽/мес.', main:true,
      about:'Собственное приложение для мастера, который работает на себя и развивает личный бренд.',
-     feats:['Индивидуальный дизайн под личный бренд','Информация о мастере и контакты','Портфолио и отзывы','Каталог услуг и прайс-лист','Онлайн-запись','Отмена и перенос записи','Личный кабинет клиента','Автоматические напоминания','Клиентская база','Управление расписанием и услугами','Личная админ-панель']},
+     feats:['Индивидуальный дизайн под личный бренд','Информация о мастере и контакты','Портфолио','Каталог услуг и прайс-лист','Онлайн-запись','Отмена и перенос записи','Личный кабинет клиента','Клиентская база','Управление расписанием и услугами','Личная админ-панель']},
     {code:'Studio', for:'Для студий и салонов', old:40000, price:30000, service:'1 490 ₽/мес.',
      about:'Брендированное приложение для бизнеса с несколькими сотрудниками и одной локацией.',
      inc:'Всё из тарифа Personal, а также:',
-     feats:['Каталог сотрудников','Индивидуальные карточки мастеров','Выбор специалиста при записи','Отдельное расписание каждого мастера','Индивидуальные услуги и цены','Общая клиентская база студии','Управление сотрудниками','Личные кабинеты мастеров','Разграничение прав доступа','Админ-панель руководителя','Базовая статистика записей']},
+     feats:['Каталог сотрудников (до 5 человек)','Индивидуальные карточки мастеров','Выбор специалиста при записи','Отдельное расписание каждого мастера','Индивидуальные услуги и цены','Общая клиентская база студии','Управление сотрудниками','Личные кабинеты мастеров','Разграничение прав доступа','Админ-панель руководителя','Базовая статистика записей']},
     {code:'Business', for:'Для сетевого бизнеса', old:80000, price:70000, service:'от 2 990 ₽/мес.',
      about:'Единое приложение для сети барбершопов, салонов красоты или студий с несколькими филиалами.',
      inc:'Всё из тарифа Studio, а также:',
@@ -510,16 +518,20 @@ var STILL=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* тарифы */
 (function(){
   var C=CONFIG,cur=C.currency;
-  function fmt(n){return 'от '+n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' '+cur}
-  var ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><path d="m8 12.5 2.6 2.5L16 9.5"/></svg>';
+  function fmt(n,ex){return (ex?'':'от ')+n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' '+cur}
+  var ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4L18 8"/></svg>';
   document.getElementById('plans').innerHTML=C.plans.map(function(p,i){
-    return '<li class="plan'+(p.main?' pop':'')+'">'+(p.main?'<span class="badge2">для мастеров</span>':'')+
-      '<span class="nm">'+String(i+1).padStart(2,'0')+' / '+p.code.toUpperCase()+'</span><h3>'+p.for+'</h3>'+
-      '<div class="price"><span class="now">'+fmt(p.price)+'</span><span class="old">'+fmt(p.old)+'</span><small>пилотная стоимость для первых '+C.placesTotal+' клиентов</small></div>'+
-      '<p class="about">'+p.about+'</p>'+
-      (p.inc?'<p class="inc2">'+p.inc+'</p>':'')+
-      '<ul>'+p.feats.map(function(f){return '<li>'+ok+'<span>'+f+'</span></li>'}).join('')+'</ul>'+
-      '<div class="ask"><div class="serv"><span>Обслуживание</span><b>'+p.service+'</b></div><span class="dm">напиши мне в директ<b>«'+p.code+'»</b></span></div></li>';
+    var n=String(i+1).padStart(2,'0');
+    return '<li class="plan t'+(i+1)+'"><div class="phead"><span class="ghost" aria-hidden="true">'+n+'</span>'+
+      (p.main?'<span class="badge2">для мастеров</span>':'')+
+      '<span class="nm">'+n+' / '+p.code.toUpperCase()+'</span><h3>'+p.for+'</h3>'+
+      '<div class="price"><span class="now">'+fmt(p.price,p.exact)+'</span><span class="old">'+fmt(p.old,p.exact)+'</span></div>'+
+      '<small class="pil">пилотная цена для первых '+C.placesTotal+' мастеров</small>'+
+      '<p class="about">'+p.about+'</p></div>'+
+      '<div class="pbody">'+(p.inc?'<p class="inc2">'+p.inc+'</p>':'')+
+      '<ul>'+p.feats.map(function(f){return '<li><i>'+ok+'</i><span>'+f+'</span></li>'}).join('')+'</ul>'+
+      '<div class="ask"><div class="serv"><div><span>Обслуживание</span><b>'+p.service+'</b></div><p>'+C.serviceNote+'</p></div>'+
+      '<span class="dm">напиши мне в директ<b>«'+p.code+'»</b></span></div></div></li>';
   }).join('');
   // места во втором счётчике
   document.getElementById('left2').textContent=C.placesLeft;
