@@ -41,10 +41,10 @@ em{font-style:normal}
 .panel{border-radius:28px;background:#fff;box-shadow:0 0 0 1px var(--line) inset;overflow:hidden}
 
 /* шапка из отдельных плашек */
-.nav{display:flex;align-items:center;gap:6px;padding:10px;border-radius:18px;background:var(--soft);margin:12px}
-.nav .me{display:flex;align-items:center;gap:10px;padding-left:6px;margin-right:auto}
-.nav .me b{font-weight:800;font-size:17px;letter-spacing:-.06em}
-.nav .me small{font-size:9px;line-height:1.15;color:var(--grey);text-transform:uppercase;letter-spacing:.04em;margin-left:14px}
+.nav{position:sticky;top:12px;z-index:50;display:flex;align-items:center;gap:6px;padding:10px;border-radius:18px;margin:12px 32px 0;background:rgba(246,246,244,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--line) inset,0 10px 30px -18px rgba(0,0,0,.25)}
+.nav .brand{display:flex;align-items:center;gap:10px;padding-left:6px;margin-right:auto}
+.nav .brand b{font-weight:800;font-size:17px;letter-spacing:-.06em}
+.nav .brand small{font-size:9px;line-height:1.15;color:var(--grey);text-transform:uppercase;letter-spacing:.04em;margin-left:14px}
 .nav .chip.k{background:var(--ink);color:#fff;border-color:var(--ink);transition:.2s}
 .nav .chip.k:hover{background:var(--berry);border-color:var(--berry)}
 .nav .dots3{display:inline-flex;gap:4px;padding:0 14px;height:34px;align-items:center;border-radius:10px;background:#fff;border:1px solid var(--line)}
@@ -241,7 +241,7 @@ h1 .tg{color:var(--berry)}
 .seatpanel{position:relative;overflow:hidden;border-radius:28px;padding:56px;color:#fff;text-align:center;
   background:radial-gradient(90% 120% at 100% 0%,#c22b63 0%,var(--berry) 50%,#6f0f33 100%)}
 .seatpanel .label{color:rgba(255,255,255,.7)}
-.seatpanel h2{margin-top:14px;font-size:clamp(38px,5vw,78px);line-height:1;letter-spacing:-.06em;font-weight:600;text-wrap:balance}
+.seatpanel h2{margin-top:14px;font-size:clamp(34px,4.4vw,68px);line-height:1;letter-spacing:-.06em;font-weight:600;text-wrap:balance}
 .seatpanel h2 span{color:var(--blue)}
 .circles{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:56px auto 0;max-width:900px;list-style:none}
 .circles li{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;box-shadow:0 0 0 1.5px rgba(255,255,255,.35) inset;color:rgba(255,255,255,.55)}
@@ -255,12 +255,17 @@ h1 .tg{color:var(--berry)}
 .seatnote b{color:#fff}
 .seatdo{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:44px}
 .seatdo p{font-size:clamp(17px,1.5vw,21px);color:rgba(255,255,255,.85)}
-.seatbtn{display:inline-flex;align-items:center;gap:10px;padding:18px 34px;border-radius:99px;background:#fff;color:var(--berry);font-size:clamp(18px,1.6vw,24px);font-weight:600;letter-spacing:-.03em;cursor:default;user-select:all}
-.seatbtn svg{width:20px;height:20px;fill:var(--berry)}
+.dmcard{width:min(340px,100%);padding:14px;border-radius:22px;background:#fff;color:var(--ink);text-align:left;box-shadow:0 24px 50px -24px rgba(0,0,0,.45)}
+.dmhd{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dmhd img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.dmhd b{font-size:15px;font-weight:600}
+.dmhd small{margin-left:auto;font-size:12px;color:var(--grey)}
+.dmmsg{width:fit-content;margin:18px 0 18px auto;padding:10px 16px;border-radius:20px 20px 6px 20px;background:linear-gradient(135deg,#7b5cf0,#c13584);color:#fff;font-size:16px;font-weight:500}
+.dmin{padding:10px 14px;border-radius:99px;box-shadow:0 0 0 1px var(--line) inset;font-size:14px;color:var(--grey)}
 
 /* ===== блок 5: обо мне ===== */
 .me{padding:70px 20px 20px}
-.mepanel{position:relative;overflow:hidden;border-radius:28px;background:#F4F4F6;padding:40px 40px 40px;min-height:1040px}
+.mepanel{position:relative;overflow:hidden;border-radius:28px;background:#F4F4F6;padding:40px 40px 40px;min-height:980px}
 .mebig{position:relative;z-index:1;display:flex;flex-direction:column;font-size:clamp(64px,9.6vw,150px);line-height:.86;letter-spacing:-.075em;font-weight:700;white-space:nowrap}
 .mebig .b2{align-self:flex-end;color:var(--berry);margin-right:.5em}
 .mebig .ast{position:absolute;right:0;top:-.08em;width:.55em;height:.55em;fill:var(--berry)}
@@ -286,7 +291,7 @@ h1 .tg{color:var(--berry)}
 .m-also ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .m-also li{padding:8px 13px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:500}
 .m-also li.hl{background:var(--berry);color:#fff}
-.m-about{right:4%;top:650px;width:300px;padding:20px;font-size:15px;line-height:1.45;color:#444}
+.m-about{right:4%;top:590px;width:300px;padding:20px;font-size:15px;line-height:1.45;color:#444}
 .m-about b{color:var(--ink)}
 .mebottom{position:absolute;z-index:5;left:40px;right:40px;bottom:40px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .mebottom .pills{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
@@ -294,6 +299,10 @@ h1 .tg{color:var(--berry)}
 .pill.k{background:var(--ink);color:#fff}
 .pill.lv{background:#DCD6F3;color:var(--ink)}
 .pill.cta{background:var(--berry);color:#fff;text-decoration:none}
+.m-stat{right:4%;top:470px;padding:14px 22px;border-radius:99px;background:#DCD6F3;font-size:18px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.pill.k{text-decoration:none;transition:background .2s}.pill.k:hover{background:var(--berry)}
+.pill svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.orig{font-size:16px;color:#555}.orig b{color:var(--berry);white-space:nowrap}
 .pill.cta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .foot{display:flex;justify-content:space-between;gap:12px;padding:22px 30px 30px;font-size:12px;color:var(--grey)}
 .foot a{color:inherit}
@@ -312,8 +321,8 @@ h1 .tg{color:var(--berry)}
 @media (max-width:900px){
   .hero{padding:10px 10px 0}
   .panel{border-radius:20px}
-  .nav{margin:8px;padding:6px;border-radius:14px}
-  .nav .me small,.nav .dots3{display:none}
+  .nav{top:8px;margin:8px 10px 0;padding:6px;border-radius:14px}
+  .nav .brand small,.nav .dots3{display:none}
   .chip{height:32px;padding:0 12px;font-size:11px}
   .top{padding:22px 18px 24px}
   .seats{font-size:11px}
@@ -374,10 +383,9 @@ h1 .tg{color:var(--berry)}
   .ghost{font-size:140px}
   .seat{padding:44px 10px 0}
   .seatpanel{padding:34px 16px 30px;border-radius:20px}
-  .seatpanel h2{font-size:calc((100vw - 52px) / 8.2)}
+  .seatpanel h2{font-size:calc((100vw - 52px) / 10.6);text-wrap:nowrap}
   .circles{gap:10px;margin-top:52px;max-width:300px}
   .circles li{width:48px;height:48px;font-size:13px}
-  .seatbtn{padding:16px 26px;font-size:18px}
   .me{padding:44px 10px 10px}
   .mepanel{min-height:0;padding:26px 14px 14px;border-radius:20px;display:flex;flex-direction:column}
   .mebig{font-size:calc((100vw - 48px) / 5.6);line-height:.88}
@@ -388,11 +396,11 @@ h1 .tg{color:var(--berry)}
   .metag{left:auto;right:18px;top:calc((100vw - 48px) / 5.6 * 1.76 + 90px);font-size:22px;padding:5px 12px}
   .mecard{position:relative;left:auto;right:auto;top:auto;width:auto}
   .m-folder,.m-shot{display:none}
-  .m-note{order:3;margin-top:-90px;align-self:flex-end;width:82%}
+  .m-stat{order:3;margin-top:-70px;align-self:center;font-size:15px;padding:12px 18px}
   .m-about{order:4;margin-top:10px}
   .m-also{order:5;margin-top:10px}
   .mebottom{order:6;position:static;margin-top:10px;flex-direction:column;align-items:stretch}
-  .mebottom .pills{align-items:stretch}
+  .orig{text-align:center;font-size:15px}
   .pill{justify-content:center;padding:15px 18px;font-size:17px;white-space:normal;text-align:center}
   .foot{flex-direction:column;padding:18px 20px 26px}
   .order-m{order:-1}
@@ -416,15 +424,17 @@ h1 .tg{color:var(--berry)}
   <symbol id="plane" viewBox="0 0 24 24"><path d="M21.4 3.6 2.9 10.8c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6L22.9 5c.2-.9-.7-1.7-1.5-1.4zM9.6 14.3l-.4 3.9-1.4-4.4 9.9-6.4-8.1 6.9z"/></symbol>
 </svg>
 
-<!-- ===== 1. первый экран ===== -->
-<section class="hero">
-  <div class="panel">
-    <header class="nav">
-      <div class="me"><b>milada.dang</b><small>веб-дизайн<br>и mini app</small></div>
+<!-- меню, закреплено сверху -->
+<header class="nav">
+      <div class="brand"><b>milada.dang</b><small>веб-дизайн<br>и mini app</small></div>
       <span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span>
       <a class="chip" href="#pain">[зачем]</a>
       <a class="chip k" href="#prices">форматы и цены</a>
     </header>
+
+<!-- ===== 1. первый экран ===== -->
+<section class="hero">
+  <div class="panel">
 
     <div class="top">
       <div class="seats cap"><svg class="ast"><use href="#ast"/></svg><span class="dots" id="dots"></span><span>по пилотной цене <br class="mbr">осталось <b id="left">7</b> из <span id="total">10</span> мест</span></div>
@@ -557,7 +567,11 @@ h1 .tg{color:var(--berry)}
     <p class="seatnote">Занято <b id="taken3">3</b> из <b id="total3">10</b> мест по пилотной цене</p>
     <div class="seatdo">
       <p>Просто ответь мне в директе</p>
-      <span class="seatbtn"><svg><use href="#ast"/></svg>занять место</span>
+      <div class="dmcard" aria-label="Пример сообщения: занять место">
+        <div class="dmhd"><img src="img/milada.jpg" alt=""><b>milada.dang</b><small>директ</small></div>
+        <div class="dmmsg">занять место</div>
+        <div class="dmin">Сообщение…</div>
+      </div>
     </div>
   </div>
 </section>
@@ -572,23 +586,20 @@ h1 .tg{color:var(--berry)}
     <div class="mecard m-folder"><img src="img/folder.png" alt="" loading="lazy"><span>Новый проект</span></div>
     <div class="mecard m-shot"><img src="img/screen-main.jpg" alt="" loading="lazy"></div>
 
-    <div class="mecard m-note">
-      <div class="hd"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Новая запись<small>1 мин</small></div>
-      <p>Ура! Клиент записался через твоё приложение. Услуга, дата и время уже в расписании.</p>
-    </div>
+    <div class="mecard m-stat">30+ проектов · клиенты из 7+ стран</div>
 
-    <div class="mecard m-about"><b>Я Милада, веб-дизайнер.</b> Делаю сайты и мини-приложения под ключ: от идеи и дизайна до запуска. Работаю с мастерами, студиями и брендами.</div>
+    <div class="mecard m-about"><b>Я Милада, веб-дизайнер.</b><br>Делаю сайты и мини-приложения под ключ: от идеи и дизайна до запуска. Работаю с мастерами, студиями и брендами.</div>
 
     <div class="mecard m-also"><b>[ещё могу сделать]</b>
       <ul><li class="hl">мини-приложения</li><li>сайты и лендинги</li><li>визитки</li><li>презентации</li><li>оформление соцсетей</li><li>и всё, что придумаешь</li></ul>
     </div>
 
     <div class="mebottom">
-      <div class="pills"><span class="pill k">Сайты и приложения под ключ</span><span class="pill lv">40+ проектов · клиенты из 7+ стран</span></div>
-      <span class="pill cta">Ответь мне в директ «занять место»</span>
+      <a class="pill k" href="https://t.me/milada_dang" target="_blank" rel="noopener">Мой Telegram <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <p class="orig">или ответь в директ Instagram <b>«занять место»</b></p>
     </div>
   </div>
-  <div class="foot"><span>Не является публичной офертой</span><span>© 2026 <a href="https://instagram.com/milada.dang" target="_blank" rel="noopener">milada.dang</a></span></div>
+  <div class="foot"><span>Не является публичной офертой</span></div>
 </section>
 
 <script>
