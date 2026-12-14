@@ -236,6 +236,28 @@ h1 .tg{color:var(--berry)}
 .ask .dm{display:flex;align-items:center;justify-content:center;height:46px;border-radius:14px;border:1px dashed #c9c9c6;font-size:13px;font-weight:500;color:#5a5a5a;text-align:center}
 .ask .dm b{color:var(--ink);font-weight:600;margin:0 .3em}
 
+/* ===== блок: занимай своё место ===== */
+.seat{padding:70px 20px 0}
+.seatpanel{position:relative;overflow:hidden;border-radius:28px;padding:56px;color:#fff;text-align:center;
+  background:radial-gradient(90% 120% at 100% 0%,#c22b63 0%,var(--berry) 50%,#6f0f33 100%)}
+.seatpanel .label{color:rgba(255,255,255,.7)}
+.seatpanel h2{margin-top:14px;font-size:clamp(38px,5vw,78px);line-height:1;letter-spacing:-.06em;font-weight:600;text-wrap:balance}
+.seatpanel h2 span{color:var(--blue)}
+.circles{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:56px auto 0;max-width:900px;list-style:none}
+.circles li{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;box-shadow:0 0 0 1.5px rgba(255,255,255,.35) inset;color:rgba(255,255,255,.55)}
+.circles li.taken{background:#fff;color:var(--berry);box-shadow:none}
+.circles li.taken svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.circles li.you{background:var(--blue);color:var(--berry);box-shadow:none;animation:you 1.8s ease-in-out infinite}
+.circles li.you::before{content:"ты?";position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:99px;background:#fff;color:var(--ink);font-size:14px;white-space:nowrap}
+.circles li.you::after{content:"";position:absolute;bottom:calc(100% + 6px);left:50%;width:10px;height:10px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+@keyframes you{0%,100%{box-shadow:0 0 0 0 rgba(207,230,247,.6)}50%{box-shadow:0 0 0 12px rgba(207,230,247,0)}}
+.seatnote{margin-top:22px;font-size:15px;color:rgba(255,255,255,.75)}
+.seatnote b{color:#fff}
+.seatdo{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:44px}
+.seatdo p{font-size:clamp(17px,1.5vw,21px);color:rgba(255,255,255,.85)}
+.seatbtn{display:inline-flex;align-items:center;gap:10px;padding:18px 34px;border-radius:99px;background:#fff;color:var(--berry);font-size:clamp(18px,1.6vw,24px);font-weight:600;letter-spacing:-.03em;cursor:default;user-select:all}
+.seatbtn svg{width:20px;height:20px;fill:var(--berry)}
+
 /* ===== блок 5: обо мне ===== */
 .me{padding:70px 20px 20px}
 .mepanel{position:relative;overflow:hidden;border-radius:28px;background:#F4F4F6;padding:40px 40px 40px;min-height:1040px}
@@ -350,6 +372,12 @@ h1 .tg{color:var(--berry)}
   .plan h3{font-size:23px}
   .pbody{padding:18px 12px 6px}
   .ghost{font-size:140px}
+  .seat{padding:44px 10px 0}
+  .seatpanel{padding:34px 16px 30px;border-radius:20px}
+  .seatpanel h2{font-size:calc((100vw - 52px) / 8.2)}
+  .circles{gap:10px;margin-top:52px;max-width:300px}
+  .circles li{width:48px;height:48px;font-size:13px}
+  .seatbtn{padding:16px 26px;font-size:18px}
   .me{padding:44px 10px 10px}
   .mepanel{min-height:0;padding:26px 14px 14px;border-radius:20px;display:flex;flex-direction:column}
   .mebig{font-size:calc((100vw - 48px) / 5.6);line-height:.88}
@@ -375,7 +403,7 @@ h1 .tg{color:var(--berry)}
 }
 @media (prefers-reduced-motion:reduce){
   .merge .from li,.merge path,.merge .to{transition:none;opacity:1}
-  .ast,.st,.bar i,.like{animation:none}
+  .ast,.st,.bar i,.like,.circles li.you{animation:none}
   .rv{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -520,7 +548,21 @@ h1 .tg{color:var(--berry)}
   </div>
 </section>
 
-<!-- ===== 5. обо мне ===== -->
+<!-- ===== 5. занимай своё место ===== -->
+<section class="seat" id="seat">
+  <div class="seatpanel rv">
+    <span class="label">[пилотные места]</span>
+    <h2>Понравился формат?<br><span>Занимай своё место</span></h2>
+    <ul class="circles" id="circles" aria-label="Занятые и свободные места"></ul>
+    <p class="seatnote">Занято <b id="taken3">3</b> из <b id="total3">10</b> мест по пилотной цене</p>
+    <div class="seatdo">
+      <p>Просто ответь мне в директе</p>
+      <span class="seatbtn"><svg><use href="#ast"/></svg>занять место</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. обо мне ===== -->
 <section class="me" id="me">
   <div class="mepanel">
     <h2 class="mebig"><span>Не только</span><span class="b2">приложения</span><svg class="ast"><use href="#ast"/></svg></h2>
@@ -543,7 +585,7 @@ h1 .tg{color:var(--berry)}
 
     <div class="mebottom">
       <div class="pills"><span class="pill k">Сайты и приложения под ключ</span><span class="pill lv">40+ проектов · клиенты из 7+ стран</span></div>
-      <a class="pill cta" href="https://instagram.com/milada.dang" target="_blank" rel="noopener">Понравился формат? Ответь мне в директ <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="pill cta">Ответь мне в директ «занять место»</span>
     </div>
   </div>
   <div class="foot"><span>Не является публичной офертой</span><span>© 2026 <a href="https://instagram.com/milada.dang" target="_blank" rel="noopener">milada.dang</a></span></div>
@@ -599,6 +641,19 @@ var STILL=matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   set.forEach(function(s){track.appendChild(make(s,false))});
   set.forEach(function(s){track.appendChild(make(s,true))});
+})();
+
+/* кружки мест */
+(function(){
+  var C=CONFIG,taken=C.placesTotal-C.placesLeft,ul=document.getElementById('circles'),h='';
+  for(var i=0;i<C.placesTotal;i++){
+    if(i<taken)h+='<li class="taken" aria-label="занято"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18 8"/></svg></li>';
+    else if(i===taken)h+='<li class="you" aria-label="свободно">'+(i+1)+'</li>';
+    else h+='<li aria-label="свободно">'+(i+1)+'</li>';
+  }
+  ul.innerHTML=h;
+  document.getElementById('taken3').textContent=taken;
+  document.getElementById('total3').textContent=C.placesTotal;
 })();
 
 /* тарифы */
